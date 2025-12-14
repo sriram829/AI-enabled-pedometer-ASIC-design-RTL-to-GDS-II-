@@ -1,0 +1,56 @@
+# Version:1.0 MMMC View Definition File
+# Do Not Remove Above Line
+# ==========================================
+# MMMC Setup for Pedometer ASIC (90 nm)
+# ==========================================
+
+# --- RC Corner (same pre/post route scaling) ---
+create_rc_corner \
+    -name RCCORNERS \
+    -preRoute_res {1.0} -preRoute_cap {1.0} \
+    -preRoute_clkres {0.0} -preRoute_clkcap {0.0} \
+    -postRoute_res {1.0} -postRoute_cap {1.0} \
+    -postRoute_xcap {1.0} \
+    -postRoute_clkres {0.0} -postRoute_clkcap {0.0}
+
+# --- Library Sets ---
+create_library_set -name SLOW -timing {
+    ../../install/FOUNDRY/digital/90nm/dig/lib/slow.lib
+}
+
+create_library_set -name FAST -timing {
+    ../../install/FOUNDRY/digital/90nm/dig/lib/slow.lib
+    ../../install/FOUNDRY/digital/90nm/dig/lib/fast.lib
+}
+
+# --- Constraint Mode ---
+create_constraint_mode \
+    -name SDC \
+    -sdc_files {constraints_top.sdc}
+
+# --- Delay Corners ---
+create_delay_corner \
+    -name MAXDELAY \
+    -library_set {SLOW} \
+    -rc_corner {RCCORNERS}
+
+create_delay_corner \
+    -name MINDELAY \
+    -library_set {FAST} \
+    -rc_corner {RCCORNERS}
+
+# --- Analysis Views ---
+create_analysis_view \
+    -name WC \
+    -constraint_mode {SDC} \
+    -delay_corner {MAXDELAY}
+
+create_analysis_view \
+    -name BC \
+    -constraint_mode {SDC} \
+    -delay_corner {MINDELAY}
+
+# --- Set Active Views ---
+set_analysis_view \
+    -setup {WC} \
+    -hold {BC}

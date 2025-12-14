@@ -1,0 +1,28 @@
+# ============================================================
+# Cadence Innovus — Default.globals for Pedometer ASIC (90nm)
+# ============================================================
+
+set ::TimeLib::tsgMarkCellLatchConstructFlag 1
+set conf_qxconf_file {NULL}
+set conf_qxlib_file  {NULL}
+
+set defHierChar {/}
+set init_design_settop 0
+
+# --- Power/Ground Nets ---
+set init_gnd_net {VSS}
+set init_pwr_net {VDD}
+
+# --- LEF Files (Technology + Cell Library) ---
+set init_lef_file {
+    /home/install/FOUNDRY/digital/90nm/dig/lef/gsclib090_translated.lef
+}
+
+# --- Required Inputs ---
+set init_mmmc_file {Default.view}
+set init_verilog  {pedometer_netlist.v}
+
+# --- Other Recommended Settings ---
+set lsgOCPGainMult 1.000000
+set pegDefaultResScaleFactor 1.000000
+set pegDetailResScaleFactor 1.000000
